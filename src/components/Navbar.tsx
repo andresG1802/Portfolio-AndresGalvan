@@ -1,25 +1,28 @@
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { motion } from "framer-motion"
-
+import logo from "../assets/logo.png"
 const MotionLink = motion(Link)
 
 const Navbar = () => {
+  const location = useLocation()
   const navLinks = ["Home", "Projects", "Skills", "Contact"]
 
   return (
     <motion.nav
+      key={location.pathname}
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.5 }}
       style={{
         position: "fixed",
         top: 0,
         width: "100%",
-        padding: "14px 40px",
-        backdropFilter: "blur(8px)",
-        background: "rgba(0,0,0,0.2)",
-        borderBottom: "1px solid rgba(255,255,255,0.1)",
+        padding: "16px 40px",
+        backdropFilter: "blur(12px)",
+        background: "rgba(39, 40, 41, 0.55)",
+        borderBottom: "1px solid rgba(255,255,255,0.08)",
         zIndex: 1000,
+        fontFamily: "Inter, system-ui, sans-serif"
       }}
     >
       <div
@@ -31,22 +34,45 @@ const Navbar = () => {
           alignItems: "center",
         }}
       >
+
         {/* Logo */}
-        <h2
+        <motion.div
+          whileHover={{ scale: 1.05 }}
           style={{
-            fontSize: "18px",
-            fontWeight: 600,
-            color: "white",
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
+            cursor: "pointer"
           }}
         >
-          Andres.dev
-        </h2>
+          <img
+            src={logo}
+            alt="logo"
+            style={{
+              width: "32px",
+              height: "32px",
+              borderRadius: "8px",
+              objectFit: "cover"
+            }}
+          />
 
-        {/* Menu centrado */}
+          <span
+            style={{
+              fontSize: "18px",
+              fontWeight: 700,
+              letterSpacing: "0.6px",
+              color: "white"
+            }}
+          >
+            Andres.dev
+          </span>
+        </motion.div>
+
+        {/* Menu */}
         <div
           style={{
             display: "flex",
-            gap: "30px",
+            gap: "34px",
             justifyContent: "center",
           }}
         >
@@ -60,22 +86,40 @@ const Navbar = () => {
               }}
               transition={{
                 type: "spring",
-                stiffness: 200,
-                damping: 15
+                stiffness: 260,
+                damping: 18
               }}
               style={{
                 textDecoration: "none",
-                color: "rgba(255,255,255,0.8)",
-                fontSize: "14px",
-                cursor: "pointer"
+                color: "rgba(255,255,255,0.75)",
+                fontSize: "13px",
+                fontWeight: 500,
+                letterSpacing: "1px",
+                textTransform: "uppercase",
+                position: "relative",
+                transition: "all 0.25s ease"
               }}
             >
               {link}
+
+              {/* underline animado */}
+              <span
+                style={{
+                  position: "absolute",
+                  bottom: "-6px",
+                  left: "50%",
+                  width: "0%",
+                  height: "2px",
+                  background: "white",
+                  transition: "all 0.3s ease",
+                  transform: "translateX(-50%)"
+                }}
+                className="nav-underline"
+              />
             </MotionLink>
           ))}
         </div>
 
-        {/* espacio vacío para balancear */}
         <div></div>
       </div>
     </motion.nav>

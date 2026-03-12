@@ -8,7 +8,6 @@ import ProjectsPage from "./pages/ProjectsPage"
 function Home() {
     return (
     <>
-      <Navbar/>
       <Hero />
       <Projects/>
       <Skills/>
@@ -18,7 +17,7 @@ function Home() {
 function App() {
   return (
     <>
-      <Navbar />
+      <Navbar/>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/projects" element={<ProjectsPage />} />

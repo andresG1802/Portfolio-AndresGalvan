@@ -10,62 +10,65 @@ const Hero: React.FC = () => {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        paddingTop: "90px",
-        textAlign: "center"
+        paddingTop: "110px",
+        textAlign: "center",
+        maxWidth: "900px",
+        margin: "0 auto"
       }}
     >
-      <h1
+
+      {/* Tagline */}
+      <div
+        style={{
+          background: "rgba(255,255,255,0.05)",
+          padding: "8px 18px",
+          borderRadius: "12px",
+          fontSize: "14px",
+          marginBottom: "20px",
+          opacity: 0.9
+        }}
+      >
+        Building intelligent systems with code
+      </div>
+
+      {/* Name */}
+      <h4
         style={{
           fontSize: "56px",
-          fontWeight: "700",
+          fontWeight: 700,
           marginBottom: "10px"
         }}
       >
         Andres Galvan
-      </h1>
+      </h4>
+
+      {/* Role */}
       <p
         style={{
-          fontSize: "18px",
-          opacity: 0.85
+          fontSize: "20px",
+          opacity: 0.9,
+          marginBottom: "15px"
         }}
       >
-        Software Engineer building AI systems and scalable backend platforms
+        Software Engineer focused on AI and backend systems
       </p>
-      <div
+
+      {/* Description */}
+      <p
         style={{
-          marginTop: "30px",
-          display: "flex",
-          gap: "16px",
-          justifyContent: "center"
+          fontSize: "16px",
+          lineHeight: "1.6",
+          opacity: 0.75,
+          maxWidth: "600px"
         }}
       >
-        <button
-          style={{
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "none",
-            background: "#ffffff",
-            color: "#111",
-            fontWeight: "500",
-            cursor: "pointer"
-          }}
-        >
-          View Projects
-        </button>
+        I enjoy building software that combines artificial intelligence,
+        scalable backend architectures, and modern web technologies.
+        My work focuses on creating systems that analyze data,
+        automate complex processes, and solve real-world problems.
+      </p>
 
-        <button
-          style={{
-            padding: "10px 20px",
-            borderRadius: "8px",
-            border: "1px solid rgba(255,255,255,0.3)",
-            background: "transparent",
-            color: "white",
-            cursor: "pointer"
-          }}
-        >
-          Contact Me
-        </button>
-      </div>
+      {/* Dragon */}
       <motion.img
         src={dragon}
         animate={{ y: [0, -15, 0] }}
@@ -76,12 +79,51 @@ const Hero: React.FC = () => {
         }}
         style={{
           width: "250px",
-          marginTop: "30px"
+          marginTop: "40px"
         }}
       />
+
+      {/* Tech stack */}
       <p style={{ marginTop: "30px", opacity: 0.7 }}>
         React • TypeScript • Python • FastAPI • AI
       </p>
+
+      {/* Buttons */}
+      <div
+        style={{
+          display: "flex",
+          gap: "15px",
+          marginTop: "25px"
+        }}
+      >
+        <button
+          style={{
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "none",
+            background: "white",
+            color: "#111",
+            fontWeight: 500,
+            cursor: "pointer"
+          }}
+        >
+          View Projects
+        </button>
+
+        <button
+          style={{
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "1px solid rgba(255,255,255,0.2)",
+            background: "transparent",
+            color: "white",
+            cursor: "pointer"
+          }}
+        >
+          Contact Me
+        </button>
+      </div>
+
     </section>
   )
 }
