@@ -9,7 +9,7 @@ export default function DogModel() {
 
   const [time, setTime] = useState(0)
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (!ref.current) return
 
     setTime((t) => t + delta)

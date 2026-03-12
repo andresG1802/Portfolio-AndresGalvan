@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber"
 import { OrbitControls, Environment } from "@react-three/drei"
 import { Suspense } from "react"
 import DogModel from "./Dogmodel"
-import Loader from "./loader"
+import Loader from "./Loader"
 
 export default function DogScene() {
   return (
