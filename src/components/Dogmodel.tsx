@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import { Group } from "three"
 
 export default function DogModel() {
-  const { scene } = useGLTF("./public/dog.glb")
+  const { scene } = useGLTF("/dog.glb")
   const ref = useRef<Group>(null)
 
   const [time, setTime] = useState(0)
