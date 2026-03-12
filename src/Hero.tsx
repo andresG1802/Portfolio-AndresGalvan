@@ -1,5 +1,5 @@
 import React from "react"
-import BMO from "./assets/BMO.gif"
+import Batman from "./assets/batman.gif"
 import Logo from "./assets/logo.png"
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa"
@@ -20,54 +20,58 @@ const item = {
 }
 
 const Hero: React.FC = () => {
+
+  const isMobile = window.innerWidth < 900
+
   return (
     <section
       id="home"
       style={{
         display: "flex",
+        flexDirection: isMobile ? "column" : "row",
         alignItems: "center",
         justifyContent: "center",
         minHeight: "100vh",
         maxWidth: "1200px",
         margin: "0 auto",
-        gap: "120px",
-        paddingLeft: "20px",
-        paddingRight: "20px"
+        gap: isMobile ? "50px" : "120px",
+        padding: "40px 20px",
+        textAlign: isMobile ? "center" : "left"
       }}
     >
 
-      {/* BMO */}
+      {/* Batman */}
       <motion.div
-        initial={{ opacity: 0, x: -60 }}
+        initial={{ opacity: 0, x: isMobile ? 0 : -60 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1 }}
         style={{ position: "relative" }}
       >
-        {/* Glow */}
         <div
           style={{
             position: "absolute",
-            width: "520px",
-            height: "520px",
+            width: isMobile ? "300px" : "520px",
+            height: isMobile ? "300px" : "520px",
             background:
-              "radial-gradient(circle, rgba(0,255,200,0.15), transparent 70%)",
+              "radial-gradient(circle, rgba(255,115,0,0.15), transparent 70%)",
             filter: "blur(40px)",
             zIndex: -1
           }}
         />
 
         <motion.img
-          src={BMO}
-          animate={{
-            y: [0, -25, 0],
-            rotate: [-2, 2, -2]
+          src={Batman}
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          style={{
+            width: isMobile ? "260px" : "420px",
+            height: isMobile ? "260px" : "420px",
+            borderRadius: "50%",
+            objectFit: "cover",
+            border: "3px solid rgba(255,0,0,0.4)",
+            boxShadow: "0 0 40px rgba(255,0,0,0.25)"
           }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          style={{ width: "420px" }}
         />
       </motion.div>
 
@@ -76,7 +80,10 @@ const Hero: React.FC = () => {
         variants={container}
         initial="hidden"
         animate="show"
-        style={{ maxWidth: "600px" }}
+        style={{
+          maxWidth: "600px",
+          alignItems: isMobile ? "center" : "flex-start"
+        }}
       >
 
         {/* Tagline */}
@@ -99,7 +106,7 @@ const Hero: React.FC = () => {
 
           <p
             style={{
-              fontSize: "20px",
+              fontSize: isMobile ? "18px" : "20px",
               opacity: 0.85,
               marginBottom: "6px"
             }}
@@ -111,7 +118,9 @@ const Hero: React.FC = () => {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "16px"
+              justifyContent: isMobile ? "center" : "flex-start",
+              gap: "16px",
+              flexWrap: "wrap"
             }}
           >
             <motion.img
@@ -119,15 +128,15 @@ const Hero: React.FC = () => {
               whileHover={{ rotate: 10, scale: 1.1 }}
               transition={{ type: "spring", stiffness: 200 }}
               style={{
-                width: "65px",
-                height: "48px",
+                width: "55px",
+                height: "42px",
                 borderRadius: "10px"
               }}
             />
 
             <h1
               style={{
-                fontSize: "64px",
+                fontSize: isMobile ? "40px" : "64px",
                 fontWeight: 700,
                 margin: 0
               }}
@@ -138,10 +147,10 @@ const Hero: React.FC = () => {
 
           <h2
             style={{
-              fontSize: "32px",
+              fontSize: isMobile ? "24px" : "32px",
               marginTop: "8px",
-              fontWeight: 600,
-              background: "linear-gradient(90deg,#00ffd5,#00aaff)",
+              fontWeight: 700,
+              background: "linear-gradient(90deg,#ff5a5a,#ff1a1a,#4a0000)",
               WebkitBackgroundClip: "text",
               color: "transparent"
             }}
@@ -150,11 +159,12 @@ const Hero: React.FC = () => {
           </h2>
 
         </motion.div>
+
         {/* Role */}
         <motion.p
           variants={item}
           style={{
-            fontSize: "22px",
+            fontSize: isMobile ? "18px" : "22px",
             opacity: 0.9,
             marginBottom: "15px"
           }}
@@ -182,6 +192,7 @@ const Hero: React.FC = () => {
           variants={container}
           style={{
             display: "flex",
+            justifyContent: isMobile ? "center" : "flex-start",
             gap: "22px",
             marginTop: "25px",
             fontSize: "26px"
@@ -190,7 +201,7 @@ const Hero: React.FC = () => {
           <motion.a
             href="https://github.com/tuusuario"
             target="_blank"
-            whileHover={{ scale: 1.2, color: "#00ffd5" }}
+            whileHover={{ scale: 1.2, color: "#ff4040" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
@@ -200,7 +211,7 @@ const Hero: React.FC = () => {
           <motion.a
             href="https://linkedin.com/in/tuusuario"
             target="_blank"
-            whileHover={{ scale: 1.2, color: "#00ffd5" }}
+            whileHover={{ scale: 1.2, color: "#ff4040" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
@@ -209,7 +220,7 @@ const Hero: React.FC = () => {
 
           <motion.a
             href="mailto:tuemail@email.com"
-            whileHover={{ scale: 1.2, color: "#00ffd5" }}
+            whileHover={{ scale: 1.2, color: "#ff4040" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
@@ -219,7 +230,7 @@ const Hero: React.FC = () => {
           <motion.a
             href="/cv.pdf"
             target="_blank"
-            whileHover={{ scale: 1.2, color: "#00ffd5" }}
+            whileHover={{ scale: 1.2, color: "#ff4040" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
