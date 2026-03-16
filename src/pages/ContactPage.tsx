@@ -1,6 +1,7 @@
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa"
-import bmo from "../assets/BMO.gif"
+import Lottie from "lottie-react"
+import server from "../assets/man_working.json"
 
 const ContactPage = () => {
   return (
@@ -11,7 +12,7 @@ const ContactPage = () => {
         alignItems: "center",
         justifyContent: "center",
         padding: "60px",
-        background: "linear-gradient(135deg, #002c21 0%, #0f766e 100%)"
+        background: "linear-gradient(135deg,#0f0c29,#302b63,#24243e)"
       }}
     >
       <div
@@ -41,7 +42,7 @@ const ContactPage = () => {
           <p
             style={{
               marginBottom: "50px",
-              color: "#e5e5e5",
+              color: "#d4d4d8",
               fontSize: "1.3rem"
             }}
           >
@@ -108,18 +109,38 @@ const ContactPage = () => {
           style={{
             flex: 1,
             display: "flex",
-            justifyContent: "center"
+            justifyContent: "center",
+            position: "relative"
           }}
         >
-          <motion.img
-            src={bmo}
-            alt="BMO"
+          {/* Glow */}
+
+          <div
+            style={{
+              position: "absolute",
+              width: "520px",
+              height: "520px",
+              background:
+                "radial-gradient(circle, rgba(168,85,247,0.25), transparent 70%)",
+              filter: "blur(80px)",
+              zIndex: 0
+            }}
+          />
+
+          {/* Animation */}
+
+          <motion.div
             animate={{ y: [0, -15, 0] }}
             transition={{ duration: 4, repeat: Infinity }}
             style={{
-              width: "420px"
+              width: "520px",
+              maxWidth: "100%",
+              position: "relative",
+              zIndex: 1
             }}
-          />
+          >
+            <Lottie animationData={server} loop autoplay />
+          </motion.div>
         </div>
       </div>
     </section>

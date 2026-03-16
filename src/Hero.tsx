@@ -1,6 +1,7 @@
 import React from "react"
-import Batman from "./assets/batman.gif"
 import Logo from "./assets/logo.png"
+import spaceBoy from "./assets/space_boy.json"
+import Lottie from "lottie-react"
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa"
 
@@ -40,39 +41,55 @@ const Hero: React.FC = () => {
       }}
     >
 
-      {/* Batman */}
+      {/* Astronaut Animation */}
       <motion.div
         initial={{ opacity: 0, x: isMobile ? 0 : -60 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1 }}
-        style={{ position: "relative" }}
+        style={{
+          position: "relative",
+          width: isMobile ? "260px" : "420px",
+          height: isMobile ? "260px" : "420px"
+        }}
       >
+
+        {/* Glow */}
         <div
           style={{
             position: "absolute",
-            width: isMobile ? "300px" : "520px",
-            height: isMobile ? "300px" : "520px",
+            width: "100%",
+            height: "100%",
             background:
-              "radial-gradient(circle, rgba(255,115,0,0.15), transparent 70%)",
-            filter: "blur(40px)",
+              "radial-gradient(circle, rgba(120,70,255,0.25), transparent 70%)",
+            filter: "blur(60px)",
             zIndex: -1
           }}
         />
 
-        <motion.img
-          src={Batman}
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          style={{
-            width: isMobile ? "260px" : "420px",
-            height: isMobile ? "260px" : "420px",
-            borderRadius: "50%",
-            objectFit: "cover",
-            border: "3px solid rgba(255,0,0,0.4)",
-            boxShadow: "0 0 40px rgba(255,0,0,0.25)"
+        {/* Floating animation */}
+        <motion.div
+          animate={{ y: [0, -12, 0] }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
           }}
-        />
+          style={{
+            width: "100%",
+            height: "100%"
+          }}
+        >
+          <Lottie
+            animationData={spaceBoy}
+            loop={true}
+            autoplay={true}
+            style={{
+              width: "100%",
+              height: "100%"
+            }}
+          />
+        </motion.div>
+
       </motion.div>
 
       {/* Text */}
@@ -150,7 +167,7 @@ const Hero: React.FC = () => {
               fontSize: isMobile ? "24px" : "32px",
               marginTop: "8px",
               fontWeight: 700,
-              background: "linear-gradient(90deg,#ff5a5a,#ff1a1a,#4a0000)",
+              background: "linear-gradient(90deg,#a855f7,#7c3aed,#4c1d95)",
               WebkitBackgroundClip: "text",
               color: "transparent"
             }}
@@ -201,7 +218,7 @@ const Hero: React.FC = () => {
           <motion.a
             href="https://github.com/tuusuario"
             target="_blank"
-            whileHover={{ scale: 1.2, color: "#ff4040" }}
+            whileHover={{ scale: 1.2, color: "#a855f7" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
@@ -211,7 +228,7 @@ const Hero: React.FC = () => {
           <motion.a
             href="https://linkedin.com/in/tuusuario"
             target="_blank"
-            whileHover={{ scale: 1.2, color: "#ff4040" }}
+            whileHover={{ scale: 1.2, color: "#a855f7" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
@@ -220,7 +237,7 @@ const Hero: React.FC = () => {
 
           <motion.a
             href="mailto:tuemail@email.com"
-            whileHover={{ scale: 1.2, color: "#ff4040" }}
+            whileHover={{ scale: 1.2, color: "#a855f7" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
@@ -230,7 +247,7 @@ const Hero: React.FC = () => {
           <motion.a
             href="/cv.pdf"
             target="_blank"
-            whileHover={{ scale: 1.2, color: "#ff4040" }}
+            whileHover={{ scale: 1.2, color: "#a855f7" }}
             whileTap={{ scale: 0.9 }}
             style={{ color: "white" }}
           >
