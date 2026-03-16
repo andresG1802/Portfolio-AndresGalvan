@@ -1,6 +1,6 @@
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa"
-import bmo from "./assets/bmo.gif"
+import bmo from "../assets/BMO.gif"
 
 const ContactPage = () => {
   return (
