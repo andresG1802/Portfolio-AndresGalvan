@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa"
 import * as THREE from "three"
@@ -8,8 +8,16 @@ const ContactPage = () => {
 
   const vantaRef = useRef<HTMLDivElement | null>(null)
   const effect = useRef<any>(null)
+  const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 900)
+    }
+
+    handleResize()
+    window.addEventListener("resize", handleResize)
 
     const loadVanta = async () => {
 
@@ -40,6 +48,7 @@ const ContactPage = () => {
 
     return () => {
       if (effect.current) effect.current.destroy()
+      window.removeEventListener("resize", handleResize)
     }
 
   }, [])
@@ -59,26 +68,23 @@ const ContactPage = () => {
           minHeight: "100vh",
           display: "flex",
           alignItems: "center",
-          justifyContent: "flex-start",
-          paddingLeft: "520px",
-          paddingRight: "60px",
+          justifyContent: isMobile ? "center" : "flex-start",
+          paddingLeft: isMobile ? "20px" : "520px",
+          paddingRight: isMobile ? "20px" : "60px",
+          textAlign: isMobile ? "center" : "left",
           position: "relative",
           zIndex: 2
         }}
       >
 
-        <div
-          style={{
-            maxWidth: "500px"
-          }}
-        >
+        <div style={{ maxWidth: "500px" }}>
 
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             style={{
-              fontSize: "4rem",
+              fontSize: isMobile ? "2.5rem" : "4rem",
               marginBottom: "20px",
               color: "#fff",
               fontWeight: "700"
@@ -89,9 +95,9 @@ const ContactPage = () => {
 
           <p
             style={{
-              marginBottom: "60px",
+              marginBottom: "50px",
               color: "#d4d4d8",
-              fontSize: "1.3rem"
+              fontSize: isMobile ? "1rem" : "1.3rem"
             }}
           >
             You can reach me through these platforms.
@@ -100,8 +106,11 @@ const ContactPage = () => {
           <div
             style={{
               display: "flex",
-              gap: "40px",
-              fontSize: "1.4rem"
+              flexDirection: isMobile ? "column" : "row",
+              gap: isMobile ? "20px" : "40px",
+              fontSize: "1.2rem",
+              alignItems: "center",
+              justifyContent: isMobile ? "center" : "flex-start"
             }}
           >
 
@@ -116,7 +125,7 @@ const ContactPage = () => {
                 textDecoration: "none"
               }}
             >
-              <FaGithub size={26} />
+              <FaGithub size={24} />
               GitHub
             </a>
 
@@ -131,7 +140,7 @@ const ContactPage = () => {
                 textDecoration: "none"
               }}
             >
-              <FaLinkedin size={26} />
+              <FaLinkedin size={24} />
               LinkedIn
             </a>
 
@@ -145,7 +154,7 @@ const ContactPage = () => {
                 textDecoration: "none"
               }}
             >
-              <FaEnvelope size={26} />
+              <FaEnvelope size={24} />
               Email
             </a>
 

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { FaBars, FaTimes } from "react-icons/fa"
 import logo from "../assets/logo.png"
 
@@ -9,6 +9,16 @@ const MotionLink = motion(Link)
 const Navbar = () => {
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    handleResize()
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [])
 
   const navLinks = [
     { name: "Home", path: "/#home" },
@@ -26,7 +36,7 @@ const Navbar = () => {
         position: "fixed",
         top: 0,
         width: "100%",
-        padding: "14px 24px",
+        padding: isMobile ? "12px 16px" : "14px 32px",
         backdropFilter: "blur(14px)",
         background: "rgba(15,15,15,0.6)",
         borderBottom: "1px solid rgba(255,255,255,0.08)",
@@ -43,20 +53,19 @@ const Navbar = () => {
         }}
       >
         {/* LOGO */}
-
         <Link
           to="/"
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "10px",
+            gap: "8px",
             textDecoration: "none"
           }}
         >
           <img
             src={logo}
             style={{
-              width: "34px",
+              width: isMobile ? "28px" : "34px",
               borderRadius: "8px"
             }}
           />
@@ -65,7 +74,7 @@ const Navbar = () => {
             style={{
               color: "white",
               fontWeight: 700,
-              fontSize: "17px"
+              fontSize: isMobile ? "15px" : "17px"
             }}
           >
             Andres.dev
@@ -73,110 +82,102 @@ const Navbar = () => {
         </Link>
 
         {/* DESKTOP MENU */}
-
-        <div className="desktopMenu">
-          {navLinks.map((link) => (
-            <MotionLink
-              key={link.name}
-              to={link.path}
-              whileHover={{ y: -2 }}
-              style={{
-                position: "relative",
-                color: "rgba(255,255,255,0.75)",
-                textDecoration: "none",
-                fontSize: "14px",
-                fontWeight: 500,
-                padding: "6px 4px"
-              }}
-            >
-              {link.name}
-
-              <motion.span
-                layoutId="underline"
-                style={{
-                  position: "absolute",
-                  bottom: -4,
-                  left: 0,
-                  height: "2px",
-                  width: "100%",
-                  background: "white",
-                  opacity: location.pathname === link.path ? 1 : 0
-                }}
-              />
-            </MotionLink>
-          ))}
-        </div>
-
-        {/* MOBILE BUTTON */}
-
-        <div
-          className="mobileButton"
-          onClick={() => setMenuOpen(!menuOpen)}
-          style={{
-            color: "white",
-            fontSize: "20px",
-            cursor: "pointer",
-            display: "none"
-          }}
-        >
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </div>
-      </div>
-
-      {/* MOBILE MENU */}
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            style={{
-              marginTop: "20px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "22px"
-            }}
-          >
+        {!isMobile && (
+          <div style={{ display: "flex", gap: "28px" }}>
             {navLinks.map((link) => (
-              <Link
+              <MotionLink
                 key={link.name}
                 to={link.path}
-                onClick={() => setMenuOpen(false)}
+                whileHover={{ y: -2 }}
                 style={{
-                  color: "white",
+                  position: "relative",
+                  color: "rgba(255,255,255,0.75)",
                   textDecoration: "none",
-                  fontSize: "18px"
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  padding: "6px 4px"
                 }}
               >
                 {link.name}
-              </Link>
+
+                {/* underline animado */}
+                <motion.span
+                  layoutId="underline"
+                  style={{
+                    position: "absolute",
+                    bottom: -4,
+                    left: 0,
+                    height: "2px",
+                    width: "100%",
+                    background: "white",
+                    opacity: location.pathname === link.path ? 1 : 0
+                  }}
+                />
+              </MotionLink>
+            ))}
+          </div>
+        )}
+
+        {/* MOBILE BUTTON */}
+        {isMobile && (
+          <div
+            onClick={() => setMenuOpen(!menuOpen)}
+            style={{
+              color: "white",
+              fontSize: "20px",
+              cursor: "pointer"
+            }}
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </div>
+        )}
+      </div>
+
+      {/* MOBILE MENU FULLSCREEN */}
+      <AnimatePresence>
+        {menuOpen && isMobile && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100vh",
+              background: "rgba(10,10,10,0.95)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: "30px",
+              zIndex: 999
+            }}
+          >
+            {navLinks.map((link) => (
+              <motion.div
+                key={link.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <Link
+                  to={link.path}
+                  onClick={() => setMenuOpen(false)}
+                  style={{
+                    color: "white",
+                    textDecoration: "none",
+                    fontSize: "24px",
+                    fontWeight: 600
+                  }}
+                >
+                  {link.name}
+                </Link>
+              </motion.div>
             ))}
           </motion.div>
         )}
       </AnimatePresence>
-
-      <style>
-        {`
-        .desktopMenu{
-          display:flex;
-          gap:32px;
-        }
-
-        @media (max-width:768px){
-
-          .desktopMenu{
-            display:none;
-          }
-
-          .mobileButton{
-            display:block !important;
-          }
-
-        }
-        `}
-      </style>
     </motion.nav>
   )
 }

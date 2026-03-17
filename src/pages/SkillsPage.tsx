@@ -7,6 +7,7 @@ import {
   FaDatabase,
   FaGitAlt
 } from "react-icons/fa"
+import { useEffect, useState } from "react"
 
 import DevImage from "../assets/Dev.gif"
 
@@ -35,62 +36,71 @@ const item = {
 }
 
 const SkillsPage = () => {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 900)
+    }
+    handleResize()
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [])
+
   return (
     <section
       id="skills"
       style={{
         minHeight: "100vh",
-        padding: "120px 10%",
+        padding: isMobile ? "80px 20px" : "120px 10%",
         background: "linear-gradient(135deg,#0f172a,#1e293b,#020617)",
         color: "white"
       }}
     >
       {/* Title */}
-
       <motion.div
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         style={{
           textAlign: "center",
-          marginBottom: "70px"
+          marginBottom: isMobile ? "40px" : "70px"
         }}
       >
-        <h1 style={{ fontSize: "3rem" }}>My Skills</h1>
-        <p style={{ opacity: 0.7 }}>
+        <h1 style={{ fontSize: isMobile ? "2rem" : "3rem" }}>
+          My Skills
+        </h1>
+        <p style={{ opacity: 0.7, fontSize: isMobile ? "0.9rem" : "1rem" }}>
           Technologies and tools I use to build scalable applications
         </p>
       </motion.div>
 
       {/* Layout */}
-
       <div
         style={{
           display: "flex",
+          flexDirection: isMobile ? "column" : "row",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "80px",
-          flexWrap: "wrap"
+          gap: isMobile ? "50px" : "80px"
         }}
       >
-
-        {/* Developer Illustration LEFT */}
-
+        {/* Developer Illustration */}
         <div
           style={{
             flex: 1.3,
             display: "flex",
             justifyContent: "center",
-            position: "relative"
+            position: "relative",
+            width: "100%"
           }}
         >
-          {/* Glow azul */}
-
+          {/* Glow */}
           <div
             style={{
               position: "absolute",
-              width: "500px",
-              height: "500px",
+              width: isMobile ? "300px" : "500px",
+              height: isMobile ? "300px" : "500px",
               borderRadius: "50%",
               background:
                 "radial-gradient(circle, rgba(59,130,246,0.25) 0%, transparent 70%)",
@@ -110,14 +120,13 @@ const SkillsPage = () => {
               alt="Developer"
               style={{
                 width: "100%",
-                maxWidth: "560px"
+                maxWidth: isMobile ? "320px" : "560px"
               }}
             />
           </div>
         </div>
 
-        {/* Skills RIGHT */}
-
+        {/* Skills */}
         <motion.div
           variants={container}
           initial="hidden"
@@ -125,9 +134,11 @@ const SkillsPage = () => {
           style={{
             flex: 1,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
-            gap: "25px",
-            maxWidth: "600px"
+            gridTemplateColumns: isMobile
+              ? "repeat(2, 1fr)"
+              : "repeat(auto-fit,minmax(180px,1fr))",
+            gap: "20px",
+            width: "100%"
           }}
         >
           {skills.map((skill, index) => (
@@ -143,21 +154,22 @@ const SkillsPage = () => {
                 background: "rgba(255,255,255,0.05)",
                 backdropFilter: "blur(10px)",
                 borderRadius: "16px",
-                padding: "25px",
+                padding: isMobile ? "18px" : "25px",
                 textAlign: "center",
                 border: "1px solid rgba(255,255,255,0.1)",
                 cursor: "pointer"
               }}
             >
               <div style={{ marginBottom: "10px" }}>{skill.icon}</div>
-              <h3>{skill.name}</h3>
-              <p style={{ opacity: 0.6, fontSize: "0.9rem" }}>
+              <h3 style={{ fontSize: isMobile ? "1rem" : "1.2rem" }}>
+                {skill.name}
+              </h3>
+              <p style={{ opacity: 0.6, fontSize: "0.8rem" }}>
                 {skill.level}
               </p>
             </motion.div>
           ))}
         </motion.div>
-
       </div>
     </section>
   )
