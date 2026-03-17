@@ -1,34 +1,82 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa"
-import Lottie from "lottie-react"
-import server from "../assets/man_working.json"
+import * as THREE from "three"
 
 const ContactPage = () => {
+
+  const vantaRef = useRef<HTMLDivElement | null>(null)
+  const effect = useRef<any>(null)
+
+  useEffect(() => {
+
+    const loadVanta = async () => {
+
+      const VANTA = await import("vanta/dist/vanta.globe.min")
+
+      if (!effect.current && vantaRef.current) {
+
+        effect.current = VANTA.default({
+          el: vantaRef.current,
+          THREE,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          scale: 1,
+          scaleMobile: 1,
+          color: 0xac6b8e,
+          color2: 0xffffff,
+          backgroundColor: 0x0f0c29,
+          size: 1.3,
+          spacing: 18,
+          points: 12
+        })
+
+      }
+    }
+
+    loadVanta()
+
+    return () => {
+      if (effect.current) effect.current.destroy()
+    }
+
+  }, [])
+
   return (
-    <section
+    <div
+      ref={vantaRef}
       style={{
+        width: "100%",
         minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "60px",
-        background: "linear-gradient(135deg,#0f0c29,#302b63,#24243e)"
+        position: "relative"
       }}
     >
-      <div
+
+      <section
         style={{
+          minHeight: "100vh",
           display: "flex",
           alignItems: "center",
-          justifyContent: "space-between",
-          maxWidth: "1200px",
-          width: "100%",
-          gap: "80px"
+          justifyContent: "flex-start",
+          paddingLeft: "520px",
+          paddingRight: "60px",
+          position: "relative",
+          zIndex: 2
         }}
       >
-        {/* LEFT */}
 
-        <div style={{ flex: 1 }}>
-          <h1
+        <div
+          style={{
+            maxWidth: "500px"
+          }}
+        >
+
+          <motion.h1
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
             style={{
               fontSize: "4rem",
               marginBottom: "20px",
@@ -37,11 +85,11 @@ const ContactPage = () => {
             }}
           >
             Contact me
-          </h1>
+          </motion.h1>
 
           <p
             style={{
-              marginBottom: "50px",
+              marginBottom: "60px",
               color: "#d4d4d8",
               fontSize: "1.3rem"
             }}
@@ -52,23 +100,23 @@ const ContactPage = () => {
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              gap: "25px",
-              fontSize: "1.6rem"
+              gap: "40px",
+              fontSize: "1.4rem"
             }}
           >
+
             <a
               href="https://github.com"
               target="_blank"
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "15px",
+                gap: "10px",
                 color: "#fff",
                 textDecoration: "none"
               }}
             >
-              <FaGithub size={28} />
+              <FaGithub size={26} />
               GitHub
             </a>
 
@@ -78,12 +126,12 @@ const ContactPage = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "15px",
+                gap: "10px",
                 color: "#fff",
                 textDecoration: "none"
               }}
             >
-              <FaLinkedin size={28} />
+              <FaLinkedin size={26} />
               LinkedIn
             </a>
 
@@ -92,58 +140,22 @@ const ContactPage = () => {
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: "15px",
+                gap: "10px",
                 color: "#fff",
                 textDecoration: "none"
               }}
             >
-              <FaEnvelope size={28} />
+              <FaEnvelope size={26} />
               Email
             </a>
+
           </div>
+
         </div>
 
-        {/* RIGHT */}
+      </section>
 
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            justifyContent: "center",
-            position: "relative"
-          }}
-        >
-          {/* Glow */}
-
-          <div
-            style={{
-              position: "absolute",
-              width: "520px",
-              height: "520px",
-              background:
-                "radial-gradient(circle, rgba(168,85,247,0.25), transparent 70%)",
-              filter: "blur(80px)",
-              zIndex: 0
-            }}
-          />
-
-          {/* Animation */}
-
-          <motion.div
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            style={{
-              width: "520px",
-              maxWidth: "100%",
-              position: "relative",
-              zIndex: 1
-            }}
-          >
-            <Lottie animationData={server} loop autoplay />
-          </motion.div>
-        </div>
-      </div>
-    </section>
+    </div>
   )
 }
 
