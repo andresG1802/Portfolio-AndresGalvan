@@ -125,7 +125,11 @@ const Navbar = () => {
             style={{
               color: "white",
               fontSize: "20px",
-              cursor: "pointer"
+              cursor: "pointer",
+              padding: "10px",
+              marginRight: "8px", // 👈 separación del borde
+              borderRadius: "10px",
+              background: "rgba(255,255,255,0.05)"
             }}
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
