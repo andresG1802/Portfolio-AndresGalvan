@@ -69,8 +69,9 @@ const ContactPage = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: isMobile ? "center" : "flex-start",
-          paddingLeft: isMobile ? "20px" : "520px",
+          paddingLeft: isMobile ? "20px" : "clamp(60px, 38vw, 520px)",
           paddingRight: isMobile ? "20px" : "60px",
+          paddingTop: isMobile ? "90px" : 0,
           textAlign: isMobile ? "center" : "left",
           position: "relative",
           zIndex: 2

@@ -4,6 +4,7 @@ import { FaBrain, FaMobileAlt, FaLock, FaRobot, FaCode } from "react-icons/fa"
 import { HiOutlineDocumentSearch } from "react-icons/hi"
 import { TbBrandCpp } from "react-icons/tb"
 import { AiOutlineApi } from "react-icons/ai"
+import useIsMobile from "../hooks/useIsMobile"
 
 const projects = [
   {
@@ -69,21 +70,23 @@ const projects = [
 ]
 
 const ProjectsPage = () => {
+  const isMobile = useIsMobile()
+
   return (
     <div
       style={{
         minHeight: "100vh",
         background: "#22201f",
         color: "white",
-        padding: "40px 40px",
+        padding: isMobile ? "40px 16px" : "40px 40px",
         textAlign: "center"
       }}
     >
-      <div style={{ marginTop: "40px" }}>
-        <DogScene />
+      <div style={{ marginTop: isMobile ? "50px" : "40px" }}>
+        <DogScene height={isMobile ? 280 : 400} />
       </div>
 
-      <h1 style={{ fontSize: "40px", marginTop: "40px", fontWeight: 700 }}>
+      <h1 style={{ fontSize: isMobile ? "30px" : "40px", marginTop: isMobile ? "24px" : "40px", fontWeight: 700 }}>
         My Projects
       </h1>
 
@@ -93,10 +96,10 @@ const ProjectsPage = () => {
 
       <div
         style={{
-          marginTop: "60px",
+          marginTop: isMobile ? "36px" : "60px",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: "30px",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
+          gap: isMobile ? "18px" : "30px",
           maxWidth: "1100px",
           marginLeft: "auto",
           marginRight: "auto"
@@ -108,7 +111,7 @@ const ProjectsPage = () => {
             whileHover={{ y: -10, scale: 1.03 }}
             transition={{ type: "spring", stiffness: 200 }}
             style={{
-              padding: "26px",
+              padding: isMobile ? "20px" : "26px",
               borderRadius: "16px",
               background: "rgba(255,255,255,0.03)",
               border: "1px solid rgba(255,255,255,0.08)",

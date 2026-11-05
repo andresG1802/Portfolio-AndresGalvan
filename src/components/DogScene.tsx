@@ -4,11 +4,11 @@ import { Suspense } from "react"
 import DogModel from "./Dogmodel"
 import Loader from "./Loader"
 
-export default function DogScene() {
+export default function DogScene({ height = 400 }: { height?: number }) {
   return (
     <Canvas
       camera={{ position: [0, 1.5, 5], fov: 50 }}
-      style={{ height: "400px", width: "100%" }}
+      style={{ height: `${height}px`, width: "100%" }}
     >
       <ambientLight intensity={1} />
       <directionalLight position={[2, 2, 2]} />

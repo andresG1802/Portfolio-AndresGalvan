@@ -4,6 +4,7 @@ import spaceBoy from "./assets/space_boy.json"
 import Lottie from "lottie-react"
 import { motion } from "framer-motion"
 import { FaGithub, FaLinkedin, FaEnvelope, FaFileAlt } from "react-icons/fa"
+import useIsMobile from "./hooks/useIsMobile"
 
 const container = {
   hidden: { opacity: 0 },
@@ -22,7 +23,7 @@ const item = {
 
 const Hero: React.FC = () => {
 
-  const isMobile = window.innerWidth < 900
+  const isMobile = useIsMobile()
 
   return (
     <section
@@ -36,7 +37,7 @@ const Hero: React.FC = () => {
         maxWidth: "1200px",
         margin: "0 auto",
         gap: isMobile ? "50px" : "120px",
-        padding: "40px 20px",
+        padding: isMobile ? "100px 20px 40px" : "40px 20px",
         textAlign: isMobile ? "center" : "left"
       }}
     >
@@ -48,8 +49,9 @@ const Hero: React.FC = () => {
         transition={{ duration: 1 }}
         style={{
           position: "relative",
-          width: isMobile ? "260px" : "420px",
-          height: isMobile ? "260px" : "420px"
+          width: isMobile ? "min(260px, 70vw)" : "min(420px, 40vw)",
+          height: isMobile ? "min(260px, 70vw)" : "min(420px, 40vw)",
+          flexShrink: 0
         }}
       >
 
@@ -153,7 +155,7 @@ const Hero: React.FC = () => {
 
             <h1
               style={{
-                fontSize: isMobile ? "40px" : "64px",
+                fontSize: isMobile ? "clamp(32px, 10vw, 40px)" : "clamp(44px, 5vw, 64px)",
                 fontWeight: 700,
                 margin: 0
               }}
@@ -212,7 +214,8 @@ const Hero: React.FC = () => {
             justifyContent: isMobile ? "center" : "flex-start",
             gap: "22px",
             marginTop: "25px",
-            fontSize: "26px"
+            fontSize: "26px",
+            flexWrap: "wrap"
           }}
         >
           <motion.a
