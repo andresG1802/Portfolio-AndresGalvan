@@ -24,22 +24,22 @@ import { useEffect, useState } from "react"
 import DevImage from "../assets/Dev.gif"
 
 const skills = [
-  { name: "React", icon: <FaReact size={40} />, level: "Advanced" },
-  { name: "TypeScript", icon: <SiTypescript size={40} />, level: "Advanced" },
-  { name: "Node.js", icon: <FaNodeJs size={40} />, level: "Advanced" },
-  { name: "Java", icon: <FaJava size={40} />, level: "Advanced" },
-  { name: "Spring Boot", icon: <SiSpringboot size={40} />, level: "Intermediate" },
-  { name: ".NET", icon: <SiDotnet size={40} />, level: "Intermediate" },
-  { name: "Python", icon: <FaPython size={40} />, level: "Advanced" },
-  { name: "FastAPI", icon: <SiFastapi size={40} />, level: "Intermediate" },
-  { name: "PostgreSQL", icon: <SiPostgresql size={40} />, level: "Advanced" },
-  { name: "SQL Server", icon: <DiMsqlServer size={40} />, level: "Intermediate" },
-  { name: "Prisma", icon: <SiPrisma size={40} />, level: "Intermediate" },
-  { name: "Docker", icon: <FaDocker size={40} />, level: "Intermediate" },
-  { name: "Keycloak", icon: <SiKeycloak size={40} />, level: "Intermediate" },
-  { name: "Ollama / Local LLMs", icon: <SiOllama size={40} />, level: "Intermediate" },
-  { name: "Linux", icon: <FaLinux size={40} />, level: "Intermediate" },
-  { name: "Git", icon: <FaGitAlt size={40} />, level: "Advanced" }
+  { name: "React", icon: <FaReact size={34} />, level: "Advanced" },
+  { name: "TypeScript", icon: <SiTypescript size={34} />, level: "Advanced" },
+  { name: "Node.js", icon: <FaNodeJs size={34} />, level: "Advanced" },
+  { name: "Java", icon: <FaJava size={34} />, level: "Advanced" },
+  { name: "Spring Boot", icon: <SiSpringboot size={34} />, level: "Intermediate" },
+  { name: ".NET", icon: <SiDotnet size={34} />, level: "Intermediate" },
+  { name: "Python", icon: <FaPython size={34} />, level: "Advanced" },
+  { name: "FastAPI", icon: <SiFastapi size={34} />, level: "Intermediate" },
+  { name: "PostgreSQL", icon: <SiPostgresql size={34} />, level: "Advanced" },
+  { name: "SQL Server", icon: <DiMsqlServer size={34} />, level: "Intermediate" },
+  { name: "Prisma", icon: <SiPrisma size={34} />, level: "Intermediate" },
+  { name: "Docker", icon: <FaDocker size={34} />, level: "Intermediate" },
+  { name: "Keycloak", icon: <SiKeycloak size={34} />, level: "Intermediate" },
+  { name: "Ollama / Local LLMs", icon: <SiOllama size={34} />, level: "Intermediate" },
+  { name: "Linux", icon: <FaLinux size={34} />, level: "Intermediate" },
+  { name: "Git", icon: <FaGitAlt size={34} />, level: "Advanced" }
 ]
 
 const container = {
@@ -102,7 +102,7 @@ const SkillsPage = () => {
         style={{
           display: "flex",
           flexDirection: isMobile ? "column" : "row",
-          alignItems: "center",
+          alignItems: isMobile ? "center" : "flex-start",
           justifyContent: "space-between",
           gap: isMobile ? "50px" : "80px"
         }}
@@ -110,10 +110,12 @@ const SkillsPage = () => {
         {/* Developer Illustration */}
         <div
           style={{
-            flex: 1.3,
+            flex: 1.1,
             display: "flex",
             justifyContent: "center",
-            position: "relative",
+            alignItems: "center",
+            position: isMobile ? "relative" : "sticky",
+            top: isMobile ? undefined : "120px",
             width: "100%"
           }}
         >
@@ -158,7 +160,7 @@ const SkillsPage = () => {
             display: "grid",
             gridTemplateColumns: isMobile
               ? "repeat(2, 1fr)"
-              : "repeat(auto-fit,minmax(180px,1fr))",
+              : "repeat(auto-fit,minmax(150px,1fr))",
             gap: "20px",
             width: "100%"
           }}
@@ -176,7 +178,7 @@ const SkillsPage = () => {
                 background: "rgba(255,255,255,0.05)",
                 backdropFilter: "blur(10px)",
                 borderRadius: "16px",
-                padding: isMobile ? "18px" : "25px",
+                padding: isMobile ? "16px" : "18px",
                 textAlign: "center",
                 border: "1px solid rgba(255,255,255,0.1)",
                 cursor: "pointer"
