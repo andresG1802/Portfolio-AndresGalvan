@@ -4,19 +4,41 @@ import {
   FaNodeJs,
   FaPython,
   FaDocker,
-  FaDatabase,
-  FaGitAlt
+  FaGitAlt,
+  FaJava,
+  FaLinux
 } from "react-icons/fa"
+import {
+  SiTypescript,
+  SiSpringboot,
+  SiDotnet,
+  SiFastapi,
+  SiPostgresql,
+  SiPrisma,
+  SiKeycloak,
+  SiOllama
+} from "react-icons/si"
+import { DiMsqlServer } from "react-icons/di"
 import { useEffect, useState } from "react"
 
 import DevImage from "../assets/Dev.gif"
 
 const skills = [
   { name: "React", icon: <FaReact size={40} />, level: "Advanced" },
+  { name: "TypeScript", icon: <SiTypescript size={40} />, level: "Advanced" },
   { name: "Node.js", icon: <FaNodeJs size={40} />, level: "Advanced" },
+  { name: "Java", icon: <FaJava size={40} />, level: "Advanced" },
+  { name: "Spring Boot", icon: <SiSpringboot size={40} />, level: "Intermediate" },
+  { name: ".NET", icon: <SiDotnet size={40} />, level: "Intermediate" },
   { name: "Python", icon: <FaPython size={40} />, level: "Advanced" },
+  { name: "FastAPI", icon: <SiFastapi size={40} />, level: "Intermediate" },
+  { name: "PostgreSQL", icon: <SiPostgresql size={40} />, level: "Advanced" },
+  { name: "SQL Server", icon: <DiMsqlServer size={40} />, level: "Intermediate" },
+  { name: "Prisma", icon: <SiPrisma size={40} />, level: "Intermediate" },
   { name: "Docker", icon: <FaDocker size={40} />, level: "Intermediate" },
-  { name: "SQL", icon: <FaDatabase size={40} />, level: "Advanced" },
+  { name: "Keycloak", icon: <SiKeycloak size={40} />, level: "Intermediate" },
+  { name: "Ollama / Local LLMs", icon: <SiOllama size={40} />, level: "Intermediate" },
+  { name: "Linux", icon: <FaLinux size={40} />, level: "Intermediate" },
   { name: "Git", icon: <FaGitAlt size={40} />, level: "Advanced" }
 ]
 
@@ -141,9 +163,9 @@ const SkillsPage = () => {
             width: "100%"
           }}
         >
-          {skills.map((skill, index) => (
+          {skills.map((skill) => (
             <motion.div
-              key={index}
+              key={skill.name}
               variants={item}
               whileHover={{
                 scale: 1.08,

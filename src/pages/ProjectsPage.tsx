@@ -1,71 +1,107 @@
 import DogScene from "../components/DogScene"
 import { motion } from "framer-motion"
-import { FaBrain, FaMobileAlt, FaLock, FaRobot, FaCode } from "react-icons/fa"
-import { HiOutlineDocumentSearch } from "react-icons/hi"
-import { TbBrandCpp } from "react-icons/tb"
-import { AiOutlineApi } from "react-icons/ai"
+import {
+  FaRobot, FaUniversity, FaHospital, FaTruck, FaHandshake, FaUsers,
+  FaBoxes, FaWallet, FaStore, FaPlane, FaGithub
+} from "react-icons/fa"
+import type { ReactNode } from "react"
 import useIsMobile from "../hooks/useIsMobile"
 
-const projects = [
+const GITHUB = "https://github.com/andresG1802"
+
+type Project = {
+  title: string
+  description: string
+  tech: string
+  icon: ReactNode
+  repos: { label: string; repo: string }[]
+}
+
+const fullStack = (backend: string, frontend: string) => [
+  { label: "Backend", repo: backend },
+  { label: "Frontend", repo: frontend }
+]
+
+const projects: Project[] = [
   {
-    title: "AI Document Comparator",
-    description: "AI system that compares insurance quotation and policy documents.",
-    tech: "Python • FastAPI • AI",
-    icon: <HiOutlineDocumentSearch size={28} color="#60a5fa" />
+    title: "AI Gateway",
+    description:
+      "FastAPI gateway that serves a local LLM (Qwen 3.5 on Ollama, GPU) to the other 9 projects: schema-validated JSON output, retries and one API key per project.",
+    tech: "Python • FastAPI • Ollama • Pydantic • Docker",
+    icon: <FaRobot size={28} color="#f472b6" />,
+    repos: [{ label: "Code", repo: "PortafolioProject-AIGateway" }]
   },
   {
-    title: "React Native Insurance App",
-    description: "Mobile app for insurance management and claim tracking.",
-    tech: "React Native • Java Spring",
-    icon: <FaMobileAlt size={28} color="#38bdf8" />
+    title: "Banking System",
+    description:
+      "Core banking on microservices: customers, accounts, idempotent transfers and loans with amortization schedules, secured with Keycloak RBAC.",
+    tech: "Java • Spring Cloud • Keycloak • Flyway • PostgreSQL • React",
+    icon: <FaUniversity size={28} color="#60a5fa" />,
+    repos: fullStack("PortafolioProject-SistemaBancario-Backend", "PortafolioProject-SistemaBancario-Frontend")
   },
   {
-    title: "Brain Tumor Detection AI",
-    description: "Deep learning model for detecting brain tumors in MRI images.",
-    tech: "Python • TensorFlow",
-    icon: <FaBrain size={28} color="#a78bfa" />
+    title: "Electronic Health Records",
+    description:
+      "Clinic microservices for patients, medical records, appointments, prescriptions and audit log, with doctor, nurse and patient roles.",
+    tech: "Java • Spring Cloud • Keycloak • Flyway • PostgreSQL • React",
+    icon: <FaHospital size={28} color="#34d399" />,
+    repos: fullStack("PortafolioProject-SistemaClinica-Backend", "PortafolioProject-SistemaClinica-Frontend")
   },
   {
-    title: "Password Encryption Library",
-    description: "Cryptographic library for secure password hashing and storage.",
-    tech: "C++ • Cryptography",
-    icon: <FaLock size={28} color="#f87171" />
+    title: "Reverse Logistics",
+    description:
+      "Product returns flow end to end: request, approval, shipping label, warehouse inspection and refund across services behind Eureka and Spring Cloud Gateway.",
+    tech: "Java • Spring Cloud • OpenFeign • Docker • React",
+    icon: <FaTruck size={28} color="#fbbf24" />,
+    repos: fullStack("PortafolioProject-LogisticaInversa-backend", "PortafolioProject-LogisticaInversa-frontend")
   },
   {
-    title: "Hospital System Modernization",
-    description: "Modern architecture for hospital systems using microservices.",
-    tech: "Microservices • REST API",
-    icon: <FaRobot size={28} color="#34d399" />
+    title: "CRM .NET",
+    description:
+      "Sales CRM with leads, deals, activities and notes, JWT authentication and EF Core migrations.",
+    tech: "C# • .NET 10 • FastEndpoints • EF Core • PostgreSQL • React",
+    icon: <FaHandshake size={28} color="#a78bfa" />,
+    repos: fullStack("PortafolioProjects-CRM-DOTNET-BACKEND", "PortafolioProjects-CRM-DOTNET-FRONTEND")
   },
   {
-    title: "Parallel Histogram Processing",
-    description: "Benchmark system for parallel histogram computation.",
-    tech: "C++ • OpenMP",
-    icon: <TbBrandCpp size={28} color="#60a5fa" />
+    title: "CRM PERN",
+    description:
+      "CRM with clients, contacts, an opportunity pipeline, tasks and notes, with admin and sales roles.",
+    tech: "TypeScript • Express • Prisma • PostgreSQL • React",
+    icon: <FaUsers size={28} color="#38bdf8" />,
+    repos: fullStack("PortafolioProject-CRM-PERN-BACKEND", "PortafolioProject-CRM-PERN-FRONTEND")
   },
   {
-    title: "Insurance Policy Analyzer",
-    description: "Tool that analyzes policy documents and extracts key data.",
-    tech: "Python • NLP",
-    icon: <AiOutlineApi size={28} color="#fbbf24" />
+    title: "Inventory ERP",
+    description:
+      "Mini-ERP for catalog, multi-warehouse stock, purchases and sales, built with clean architecture.",
+    tech: "TypeScript • Express • Prisma • PostgreSQL • React",
+    icon: <FaBoxes size={28} color="#f87171" />,
+    repos: fullStack("PortafolioProject-ERP-PERN-BACKEND", "PortafolioProject-ERP-PERN-Frontend")
   },
   {
-    title: "Developer Portfolio",
-    description: "Interactive portfolio with animations and modern UI.",
-    tech: "React • TypeScript • Framer Motion",
-    icon: <FaCode size={28} color="#22c55e" />
+    title: "Finance Tracker",
+    description:
+      "Personal finance app with accounts, transactions, budgets and savings goals; the API keeps every balance consistent.",
+    tech: "Java • Spring Boot • JWT • PostgreSQL • React",
+    icon: <FaWallet size={28} color="#22c55e" />,
+    repos: fullStack("PortafolioProject-FinanceTracker-Backend", "PortafolioProject-FinanceTracker-Frontend")
   },
   {
-    title: "AI Chat Assistant",
-    description: "Conversational AI assistant capable of answering questions from documents.",
-    tech: "Python • LLM • FastAPI",
-    icon: <FaRobot size={28} color="#f472b6" />
+    title: "University Marketplace",
+    description:
+      "Marketplace for university students: listings with images, reviews, favorites and real-time chat.",
+    tech: "TypeScript • Express • Socket.IO • PostgreSQL • React",
+    icon: <FaStore size={28} color="#fb923c" />,
+    repos: fullStack("PortafolioProject-MarketPlaceUniversitario-backend", "PortafolioProject-MarketPlaceUniversitario-frontend")
   },
   {
-    title: "Distributed Task Processor",
-    description: "System for processing large workloads using parallel and distributed computing.",
-    tech: "C++ • OpenMP • Distributed Systems",
-    icon: <TbBrandCpp size={28} color="#3b82f6" />
+    title: "SkyBook",
+    description:
+      "Flight booking system with a flight catalog, reservations and separate user and admin roles.",
+    tech: "TypeScript • Express • Prisma • PostgreSQL • React",
+    icon: <FaPlane size={28} color="#3b82f6" />,
+    repos: fullStack("PortafolioProject-JourneySystem-Backend", "PortafolioProject-JourneySystem-Frontend")
   }
 ]
 
@@ -91,7 +127,7 @@ const ProjectsPage = () => {
       </h1>
 
       <p style={{ opacity: 0.8 }}>
-        Here you can explore all my side projects.
+        Nine full-stack projects plus the local AI gateway that powers them.
       </p>
 
       <div
@@ -105,9 +141,9 @@ const ProjectsPage = () => {
           marginRight: "auto"
         }}
       >
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <motion.div
-            key={index}
+            key={project.title}
             whileHover={{ y: -10, scale: 1.03 }}
             transition={{ type: "spring", stiffness: 200 }}
             style={{
@@ -117,7 +153,8 @@ const ProjectsPage = () => {
               border: "1px solid rgba(255,255,255,0.08)",
               backdropFilter: "blur(10px)",
               textAlign: "left",
-              cursor: "pointer"
+              display: "flex",
+              flexDirection: "column"
             }}
           >
             <div style={{ marginBottom: "14px" }}>
@@ -139,9 +176,30 @@ const ProjectsPage = () => {
               {project.description}
             </p>
 
-            <span style={{ fontSize: "12px", opacity: 0.7 }}>
+            <span style={{ fontSize: "12px", opacity: 0.7, marginTop: "auto" }}>
               {project.tech}
             </span>
+
+            <div style={{ display: "flex", gap: "16px", marginTop: "16px" }}>
+              {project.repos.map(({ label, repo }) => (
+                <a
+                  key={repo}
+                  href={`${GITHUB}/${repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    fontSize: "13px",
+                    color: "#93c5fd",
+                    textDecoration: "none"
+                  }}
+                >
+                  <FaGithub size={14} /> {label}
+                </a>
+              ))}
+            </div>
           </motion.div>
         ))}
       </div>
